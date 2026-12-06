@@ -121,5 +121,5 @@ if (DRY_RUN) {
 }
 
 console.log(`\nJuntou limpo: ${newCommits} commit(s) do oficial entraram${DRY_RUN ? ' (simulação)' : ` no branch ${SYNC_BRANCH}`}.`)
-console.log('Depois rode: yarn install, yarn lint, yarn test e yarn build.')
+console.log('Depois rode: pnpm install, pnpm lint, pnpm test e pnpm build.')
 finish('clean', { commits: newCommits, conflicts: '' })

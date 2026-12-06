@@ -69,7 +69,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           CONFLICTS=$(printf '%s' "${{ steps.sync.outputs.conflicts }}" | tr ',' '\n')
-          BODY=$(printf 'A sincronização com o Baileys oficial deu conflito e precisa ser resolvida à mão.\n\nArquivos em conflito:\n%s\n\nComo resolver: rode `node scripts/sync-upstream.mjs` localmente (sem SYNC_DRY_RUN), resolva os conflitos, rode `yarn lint`, `yarn test` e `yarn build`, e abra um PR do branch de sync.' "$CONFLICTS")
+          BODY=$(printf 'A sincronização com o Baileys oficial deu conflito e precisa ser resolvida à mão.\n\nArquivos em conflito:\n%s\n\nComo resolver: rode `node scripts/sync-upstream.mjs` localmente (sem SYNC_DRY_RUN), resolva os conflitos, rode `pnpm install`, `pnpm lint`, `pnpm test` e `pnpm build`, e abra um PR do branch de sync.' "$CONFLICTS")
           gh issue create \
             --title "Sync fork: resolução manual necessária ($(date +%Y-%m-%d))" \
             --body "$BODY"

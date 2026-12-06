@@ -14,6 +14,8 @@ MIT, igual ao original. O aviso de copyright do Baileys continua no `LICENSE`, j
 
 | Versão | Mudança |
 | --- | --- |
+| 7.1.0-arkon.1 | Atualizada para o Baileys 7.1.0 (passando pela 7.0.2, com as correções de segurança críticas). O repositório virou monorepo com pnpm: o pacote `@arkon/baileys` fica em `packages/baileys`, ao lado de `packages/core` (núcleo em Rust/WASM, `@whiskeysockets/baileys-core`), `packages/libsignal` (libsignal 7, MIT) e `packages/proto` (`protococktail`). Tudo que é Arkon continua (`src/Arkon`, `src/Store`, `useSingleFileAuthState`, `makeWaVersionResolver`, menção em status, álbum, `keep`, IA etc.). O `useSqliteAuthState` agora é o oficial (o da Arkon saiu; o bot não usava). A edição criptografada recebida agora é tratada pelo próprio Baileys (`decryptMessageEdit` da Arkon saiu). A trava de transação com um único `AsyncLocalStorage` foi levada para o motor de transação novo. |
+| 7.0.2-arkon.1 | Baileys 7.0.2 (correções de segurança: link e mídia só em endereços públicos, cadeia de certificado do Noise conferida, recibos de reenvio só para mensagens nossas, entre outras). |
 | 7.0.0-rc14-arkon.3 | Resto das mensagens da itsliaaa (`src/Arkon/extra-content.ts`): enquete com quiz, fim, votos ocultos e opção aberta; resultado e voto de enquete; manter na conversa (`keep`); resposta de fluxo (`flowReply`); produto (também como card de carrossel), pedido, fatura, cobrança e convite de pagamento (moeda padrão BRL); figurinha lottie (`isLottie`); ícone de IA (`ai`, só no privado); mensagem crua (`raw`). Leitura dos embrulhos extras (lottie, bot, menção em status…). Não entram a resposta rica e o `secureMetaServiceLabel`: os dois fazem a mensagem parecer vir da Meta ou da Meta AI. |
 | 7.0.0-rc14-arkon.4 | Funções do socket da itsliaaa: `makeInMemoryStore` (`src/Store`, com a conversa sempre guardada pelo número, `loadMessage` achando por LID ou número e `maxMessagesPerChat`); `useSingleFileAuthState` (com `flush`) e `useSqliteAuthState` (better-sqlite3 ou o `node:sqlite` do Node 22.5+); menção em status (`sendMessage([jids], …)`); `findUserId`; `groupQuery`, `communityQuery`, `updateBusinessProfile`; `newsletterSubscribed` e `newsletterFetchMessages` nas duas formas; upload de mídia de canal pelos caminhos próprios; edição criptografada recebida (`decryptMessageEdit`); `favicon` no texto com link; `additionalNodes`/`additionalAttributes`/`delayMs` no `sendMessage`; atributos de stanza para fixar, reagir, votar e responder fluxo; `@napi-rs/image` como opção de imagem; miniatura de vídeo pelo ffmpeg sem passar pelo shell; contexto de transação por store num único `AsyncLocalStorage`. Os padrões de conexão continuam os oficiais. Não entram o ID de mensagem com marca `STARFALL`, os links de doação nem a resposta rica. |
 | 7.0.0-rc14-arkon.2 | Mensagens da itsliaaa que o Arkon Bot usa, em `src/Arkon/`: botões (`buttons`), listas (`sections`), modelos (`templateButtons`), interativa (`nativeFlow`, com oferta e lista de opções), carrossel (`cards`), status do grupo (`groupStatus`), álbum (`album: [...]`), pacote de figurinhas (`stickers`), anúncio com miniatura (`externalAdReply`), `interactiveAsTemplate`, `ephemeral`, `viewOnceV2` e `viewOnceV2Extension`. Envio com o nó `biz` que faz os botões aparecerem. Teste `itsliaaa-parity` confere que cada mensagem sai igual à da itsliaaa 0.3.18-final. |
@@ -56,11 +58,14 @@ de cada mês (e também pelo botão **Run workflow**, na aba Actions → "Sync f
 oficial e cria o branch `arkon/sync-upstream-AAAA-MM-DD` com o merge. Depois:
 
 ```bash
-yarn install
-yarn lint
-yarn test
-yarn build
+pnpm install
+pnpm lint
+pnpm test
+pnpm build
 ```
+
+O núcleo em Rust (`packages/core`) ainda não tem binário publicado pelo GitHub. Para compilar sem Rust,
+copie a pasta `dist/` e `pkg/` do pacote `@whiskeysockets/baileys-core` do npm (mesma versão) para `packages/core/`.
 
 e abra um PR desse branch. Havendo conflito, o script avisa quais arquivos e
 desfaz o merge pra você resolver com calma.
