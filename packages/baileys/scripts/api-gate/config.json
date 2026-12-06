@@ -26,6 +26,132 @@
 			"kind": "value-changed",
 			"id": "*:DEFAULT_CONNECTION_CONFIG.version[*]",
 			"reason": "WhatsApp Web version, bumped by the update-version workflow"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_HKDF_KEY_MAPPING.product-catalog-image",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_KEYS[5]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_KEYS[6]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_KEYS[7]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_KEYS[8]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "runtime",
+			"kind": "value-changed",
+			"id": "*:MEDIA_KEYS[9]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "input-member-narrowed",
+			"id": "*:MessageGenerationOptions[\"upload\"]",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "type-old-not-assignable-to-new",
+			"id": "*:MessageGenerationOptions",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:MEDIA_KEYS",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:QueryIds",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:XWAPaths",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:generateWAMessage",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:generateWAMessageContent",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:getUrlInfo",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:hasNonNullishProperty",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:prepareWAMessageMedia",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:uploadingNecessaryImages",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:uploadingNecessaryImagesOfProduct",
+			"reason": "Arkon: extensão intencional do fork (mensagens da itsliaaa: pacote de figurinhas, miniaturas, produto e canais)"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:encryptedStream",
+			"reason": "Arkon: extensão intencional do fork (tipos de mídia do pacote de figurinhas e miniaturas)"
+		},
+		{
+			"check": "types",
+			"kind": "value-removed",
+			"id": "*:___testOnly_ivForCounter",
+			"reason": "Ajudante só de teste (__testOnly), não é API pública; o TypeScript o escapa como ___testOnly"
+		},
+		{
+			"check": "types",
+			"kind": "value-incompatible",
+			"id": "*:___testOnly_ivForCounter",
+			"reason": "Ajudante só de teste (__testOnly), não é API pública; o TypeScript o escapa como ___testOnly"
 		}
 	]
 }

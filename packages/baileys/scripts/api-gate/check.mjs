@@ -5,7 +5,7 @@
 // See README.md in this directory for what each check covers and what it cannot see.
 
 import { execFile, execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { cpus } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -146,9 +146,16 @@ const installTarball = (tgz, projectDir, localDeps = []) => {
 		['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock', '--loglevel=error', tgz, ...localDeps, ...extras],
 		{ cwd: projectDir }
 	)
+	// Arkon: the fork publishes as @arkon/baileys, so expose it under the name the gate compares
+	const installedAs = tarReadJson(tgz, 'package.json').name
+	const aliasDir = join(projectDir, 'node_modules', 'baileys')
+	if (installedAs !== 'baileys' && !existsSync(aliasDir)) {
+		symlinkSync(join(projectDir, 'node_modules', ...installedAs.split('/')), aliasDir, 'dir')
+	}
+
 	// ESM entry that resolves `baileys` exactly like a consumer's `import ... from 'baileys'`
 	writeFileSync(join(projectDir, 'root-entry.mjs'), "export * from 'baileys'\nexport { default } from 'baileys'\n")
-	return join(projectDir, 'node_modules', 'baileys')
+	return aliasDir
 }
 
 const globToRegExp = glob => new RegExp(`^${glob.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`)
