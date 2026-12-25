@@ -816,7 +816,8 @@ export const makeSocket = (config: SocketConfig) => {
 						{
 							tag: 'link_code_pairing_nonce',
 							attrs: {},
-							content: '0'
+							// Arkon: WA Web sends a single 0x00 byte; the string '0' encodes as 0x30 and the phone rejects it (upstream PR #2872)
+							content: Buffer.alloc(1)
 						}
 					]
 				}
